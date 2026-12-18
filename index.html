@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trans Lighthouses — Finding safe harbors and bright campuses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ## HEADER & SUBTLE LOWERCASE NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <svg class="lighthouse-mark" viewBox="0 0 36 48" fill="none" aria-hidden="true">
+          <!-- Warm beam glow -->
+          <path d="M18 11 L2 4 L2 18 Z" fill="#FDE68A" opacity="0.55" />
+          <path d="M18 11 L34 4 L34 18 Z" fill="#FDE68A" opacity="0.55" />
+          <!-- Tower body with soft trans pride stripes -->
+          <path d="M13 15 L23 15 L27 44 L9 44 Z" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" />
+          <path d="M12.2 21 L23.8 21 L24.6 27 L11.4 27 Z" fill="#5BCEFA" />
+          <path d="M11.2 28.5 L24.8 28.5 L25.6 34.5 L10.4 34.5 Z" fill="#F5A9B8" />
+          <path d="M10.2 36 L25.8 36 L26.8 43.5 L9.2 43.5 Z" fill="#5BCEFA" />
+          <!-- Lantern room & cap -->
+          <rect x="13.5" y="9" width="9" height="6" rx="1" fill="#FEF08A" stroke="#475569" stroke-width="1.2" />
+          <path d="M12 9 L18 3 L24 9 Z" fill="#475569" />
+          <!-- Base -->
+          <line x1="5" y1="44" x2="31" y2="44" stroke="#475569" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Trans Lighthouses</span>
+          <span class="brand-subtitle">Finding safe harbors and bright campuses</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-nav="home">home</button>
+        <button class="nav-btn" data-nav="state-by-state">state-by-state</button>
+        <button class="nav-btn" data-nav="affirming-care">affirming care</button>
+        <button class="nav-btn" data-nav="open-doors">open doors</button>
+        <button class="nav-btn" data-nav="charted-path">
+          charted path <span id="nav-list-count" class="nav-count">2</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ## PAGE 1: HOME (CHRISTMAS CARD WELCOME MAT) -->
+    <section id="page-home" class="page active">
+      <div class="letter-wrapper">
+        <div class="letter-card">
+          <p class="letter-date">December 2026</p>
+          <h1 class="letter-heading">So, you're headed off to college...</h1>
+          <div class="letter-body">
+            <p>Dear P!</p>
+            <p>
+              <em>I'm not sure exactly what I'm going to say here. Yet ... </em>
+            </p>
+            <p>
+              You have worked so hard to get here, and watching you become who you are has been the greatest joy of my
+              life. Because finding the right place matters—not just the labs, the libraries, and the math, but feeling
+              genuinely safe, welcome, and at home—I built this little map for us to explore together at your own pace.
+            </p>
+            <p>
+              There's no pressure and no pre-selected favorites here. Just bright campuses, state protections,
+              healthcare notes, and a quiet logbook waiting for wherever you want to go next.
+            </p>
+            <p class="letter-signoff">
+              With so much love and pride,<br />
+              Mom
+            </p>
+          </div>
+          <div class="letter-actions">
+            <button class="btn-primary" data-nav="state-by-state">Open the Guide &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ## PAGE 2: STATE-BY-STATE (POLICY & INTERACTIVE MAP) -->
+    <section id="page-state-by-state" class="page">
+      <div class="page-intro">
+        <h1>state-by-state</h1>
+        <p>Legal protections, school policies, and the broader landscape before we ever step onto a campus.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <span class="filter-label">legal climate</span>
+          <button class="pill active" data-legal-filter="all">All</button>
+          <button class="pill" data-legal-filter="high">High Protection</button>
+          <button class="pill" data-legal-filter="mixed">Mixed</button>
+        </div>
+        <div class="quick-states" id="state-quick-pills"></div>
+      </div>
+
+      <div class="split-layout">
+        <!-- State Tile Grid Map -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Featured Safe &amp; Mixed States</h2>
+            <span class="muted small">Click any state tile</span>
+          </div>
+          <div id="state-tile-grid" class="state-tile-grid"></div>
+        </div>
+
+        <!-- State Detail Policy Panel -->
+        <div class="card" id="state-policy-panel"></div>
+      </div>
+
+      <!-- MAP Equality Map Callout -->
+      <div class="card map-callout">
+        <div class="map-preview-svg" aria-hidden="true">
+          <svg viewBox="0 0 180 100" fill="none">
+            <rect width="180" height="100" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+            <rect x="14" y="16" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="42" y="16" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="70" y="16" width="24" height="18" rx="3" fill="#D4A373" />
+            <rect x="98" y="16" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="126" y="16" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="14" y="40" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="42" y="40" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="70" y="40" width="24" height="18" rx="3" fill="#E2E8F0" />
+            <rect x="98" y="40" width="24" height="18" rx="3" fill="#D4A373" />
+            <rect x="126" y="40" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="42" y="64" width="24" height="18" rx="3" fill="#86A789" />
+            <rect x="70" y="64" width="24" height="18" rx="3" fill="#E2E8F0" />
+            <rect x="98" y="64" width="24" height="18" rx="3" fill="#D4A373" />
+            <text x="14" y="92" font-size="7" fill="#64748B" font-family="Inter, sans-serif">MAP Safe School Laws
+              Tracker</text>
+          </svg>
+        </div>
+        <div class="map-callout-body">
+          <h3>Movement Advancement Project (MAP) &mdash; Safe School Laws</h3>
+          <p class="muted">
+            Live, non-partisan tracking of state-level nondiscrimination and safe school laws covering sexual
+            orientation and gender identity/expression. Always cross-check directly with MAP for the latest legislative
+            updates.
+          </p>
+          <a class="text-link" href="https://mapresearch.org/equality-map/safe-school-laws/" target="_blank"
+            rel="noopener noreferrer">
+            Open live MAP Safe School Laws map &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ## PAGE 3: AFFIRMING CARE (TRANS PRIDE DUAL-TONE BORDERS) -->
+    <section id="page-affirming-care" class="page">
+      <div class="page-intro">
+        <h1>affirming care</h1>
+        <p>State shield laws paired with campus health insurance (SHIP) and on-campus gender-affirming care options.</p>
+      </div>
+
+      <div class="trans-border-card care-banner">
+        <div>
+          <span class="badge badge-high">State Landscape</span>
+          <h2>Shield Laws &amp; Student Health Insurance</h2>
+          <p class="muted">
+            Many states on this guide maintain explicit protections for gender-affirming healthcare, and several
+            universities cover hormone therapy and mental health counseling directly under their Student Health
+            Insurance Plan (SHIP).
+          </p>
+        </div>
+        <a class="text-link" href="https://www.lgbtmap.org/equality-maps/healthcare/trans_shield_laws" target="_blank"
+          rel="noopener noreferrer">
+          View MAP Shield Laws Tracker &rarr;
+        </a>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <span class="filter-label">filter care</span>
+          <button class="pill active" data-care-filter="all">All Schools</button>
+          <button class="pill" data-care-filter="on-campus">On-Campus HRT</button>
+          <button class="pill" data-care-filter="ship">SHIP Covers Care</button>
+        </div>
+      </div>
+
+      <div id="care-grid" class="care-grid"></div>
+
+      <div class="trans-border-card checklist-card">
+        <details>
+          <summary>Questions to ask Campus Health on tours</summary>
+          <ul class="clean-list">
+            <li>Is gender-affirming hormone therapy (HRT) initiated and managed on campus, or referred to a local
+              clinic?</li>
+            <li>What does the Student Health Insurance Plan (SHIP) cover for prescriptions, labs, and mental health
+              counseling?</li>
+            <li>How seamlessly do chosen names and pronouns appear on patient portals, ID cards, and pharmacy labels?
+            </li>
+            <li>Are there trans-competent primary care providers and counselors currently accepting new student
+              patients?</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ## PAGE 4: OPEN DOORS (COLLEGE CARDS BY STATE) -->
+    <section id="page-open-doors" class="page">
+      <div class="page-intro">
+        <h1>open doors</h1>
+        <p>Car-free, walkable, transit-friendly colleges across affirming states—including Mount Holyoke College and
+          other broad options to browse without pressure.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <span class="filter-label">state</span>
+          <div id="open-doors-state-pills" class="quick-states"></div>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="carfree-only-toggle" checked />
+          car-free / transit-friendly only
+        </label>
+      </div>
+
+      <div id="college-cards-grid" class="college-cards-grid"></div>
+    </section>
+
+    <!-- ## PAGE 5: CHARTED PATH (MY LIST + TUCKED-IN FIELD NOTES) -->
+    <section id="page-charted-path" class="page">
+      <div class="page-intro">
+        <h1>charted path</h1>
+        <p>Your personal shortlist from <em>open doors</em>—plus our tour lineup and field notes tucked right
+          underneath.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <span class="filter-label">status</span>
+          <button class="pill active" data-list-filter="all">All Saved</button>
+          <button class="pill" data-list-filter="interested">Interested</button>
+          <button class="pill" data-list-filter="unsure">Unsure</button>
+          <button class="pill" data-list-filter="not-interested">Not Interested</button>
+        </div>
+        <button class="btn-subtle" id="reset-data-btn">reset starter data</button>
+      </div>
+
+      <div id="charted-list-container" class="card"></div>
+
+      <!-- Tucked-in Field Notes Section -->
+      <div class="section-divider">
+        <h2>field notes</h2>
+        <p class="muted">Our tour lineup, photos, and honest notes from the road.</p>
+      </div>
+
+      <div class="split-layout">
+        <div class="card">
+          <h3>Planned Tours</h3>
+          <div id="planned-tours-list" class="tour-lineup"></div>
+        </div>
+        <div class="card">
+          <h3>Needs to Be Planned</h3>
+          <div id="unplanned-tours-list" class="tour-lineup"></div>
+        </div>
+      </div>
+
+      <div class="card composer-card">
+        <div class="card-header-row">
+          <h3>Logbook &amp; Tour Stories</h3>
+          <button class="btn-primary btn-small" id="toggle-composer-btn">+ new note</button>
+        </div>
+
+        <form id="note-composer-form" class="composer-form hidden">
+          <div class="form-row">
+            <label>
+              Title
+              <input type="text" id="note-title" placeholder="e.g., First walk down Thayer Street" required />
+            </label>
+            <label>
+              School
+              <select id="note-school"></select>
+            </label>
+            <label>
+              Visit Date
+              <input type="date" id="note-date" />
+            </label>
+          </div>
+          <label>
+            Notes &amp; vibe check
+            <textarea id="note-body" rows="3"
+              placeholder="How did the dorms, library, and surrounding neighborhood feel?"></textarea>
+          </label>
+          <div class="form-row">
+            <label>
+              Optional Photo
+              <input type="file" id="note-photo" accept="image/*" />
+            </label>
+            <div class="form-actions">
+              <button type="button" class="btn-subtle" id="cancel-composer-btn">Cancel</button>
+              <button type="submit" class="btn-primary btn-small">Save Note</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="notes-feed" class="notes-feed"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ## SLIDE-OVER COLLEGE STATS DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="college-drawer" class="drawer hidden" aria-label="College details">
+    <div id="drawer-content"></div>
+  </aside>
+
+  <!-- ## PHOTO LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Trans Lighthouses &middot; Built for P &middot; December 2026</span>
+      <span>Data saved locally in your browser via <code>localStorage</code></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

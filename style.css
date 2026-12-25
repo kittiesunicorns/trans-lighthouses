@@ -388,10 +388,10 @@ a {
 }
 
 .letter-body {
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  line-height: 1.75;
-  color: #3A3735;
+  font-family: 'Lexend', var(--font-sans);
+  font-size: 1.04rem;
+  line-height: 1.78;
+  color: var(--ink);
 }
 
 .letter-signoff {

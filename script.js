@@ -76,7 +76,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-inclusive housing and a Harvard College Queer Students and Allies community.",
     hrt: "on-campus", ship: true,
     careNote: "Harvard University Health Services offers gender-affirming hormone therapy; the student plan covers hormones and surgery.",
-    svg: "tower"
+    svg: "tower", image: "images/harvard.jpg"
   },
   {
     id: "tufts", name: "Tufts University", state: "MA", city: "Medford/Somerville, MA",
@@ -89,7 +89,7 @@ const COLLEGES_DATA = [
     transNote: "LGBT Center, gender-inclusive housing, and chosen-name systems.",
     hrt: "on-campus", ship: true,
     careNote: "Tufts Health Service can start or continue hormones, with no counseling visit required; the student plan covers gender-affirming care.",
-    svg: "hall"
+    svg: "hall", image: "images/tufts.jpg"
   },
   {
     id: "wellesley", name: "Wellesley College", state: "MA", city: "Wellesley, MA",
@@ -102,7 +102,7 @@ const COLLEGES_DATA = [
     transNote: "Admits trans women; ask about current policy for nonbinary students.",
     hrt: "ask", ship: null,
     careNote: "Couldn't confirm on-campus hormone care from Wellesley's pages. Ask on the tour.",
-    svg: "tower"
+    svg: "tower", image: "images/wellesley.jpg"
   },
   {
     id: "olin", name: "Olin College of Engineering", state: "MA", city: "Needham, MA",
@@ -115,7 +115,7 @@ const COLLEGES_DATA = [
     transNote: "Small, close community; ask about housing and name systems.",
     hrt: "ask", ship: null,
     careNote: "Olin students get health care at Babson College Health Services. Ask what gender-affirming care Babson offers.",
-    svg: "hall"
+    svg: "hall", image: "images/olin.jpg"
   },
   {
     id: "amherst", name: "Amherst College", state: "MA", city: "Amherst, MA",
@@ -141,7 +141,7 @@ const COLLEGES_DATA = [
     transNote: "Trans and Nonbinary Alliance, a Resource Center for Sexuality and Gender, and a binder library at the health center.",
     hrt: "on-campus", ship: null,
     careNote: "The Schacht Center uses informed consent to start or continue hormones. Ask what the student plan covers.",
-    svg: "hall"
+    svg: "hall", image: "images/smith.jpg"
   },
 
   // ---------- Rhode Island ----------
@@ -171,7 +171,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-inclusive housing, an Office of LGBTQ Resources, and student-run trans guides.",
     hrt: "on-campus", ship: true,
     careNote: "Yale Health uses informed consent to start hormones, and its plan covers hormones and surgery. Students reported delays in past years, so ask how long first visits take now.",
-    svg: "tower"
+    svg: "tower", image: "images/yale.jpg"
   },
   {
     id: "wesleyan", name: "Wesleyan University", state: "CT", city: "Middletown, CT",
@@ -199,7 +199,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-inclusive housing, a chosen-name policy, and pronouns in the patient portal.",
     hrt: "on-campus", ship: true,
     careNote: "Columbia Health can continue and renew hormones at Medical Services; starting care goes through a gender-affirming care intake. The Columbia student plan covers hormones and surgery.",
-    svg: "dome"
+    svg: "dome", image: "images/columbia.jpg"
   },
   {
     id: "nyu", name: "NYU", state: "NY", city: "New York, NY",
@@ -225,7 +225,7 @@ const COLLEGES_DATA = [
     transNote: "Small school; ask about housing, name systems and student groups.",
     hrt: "ask", ship: null,
     careNote: "Couldn't find Cooper Union's student health details. Ask what's on site and what's referred out.",
-    svg: "hall"
+    svg: "hall", image: "images/cooper.jpg"
   },
   {
     id: "vassar", name: "Vassar College", state: "NY", city: "Poughkeepsie, NY",
@@ -238,7 +238,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-inclusive housing and an LGBTQ center.",
     hrt: "referral", ship: null,
     careNote: "The Health Service handles hormone refills, injections and lab draws on campus; starting hormones is referred off campus.",
-    svg: "hall"
+    svg: "hall", image: "images/vassar.jpg"
   },
 
   // ---------- Pennsylvania ----------
@@ -253,7 +253,7 @@ const COLLEGES_DATA = [
     transNote: "Chosen name and pronouns carry into health records.",
     hrt: "referral", ship: null,
     careNote: "The health center runs labs and makes referrals for hormones; Mosaic Medical, an LGBTQ+ clinic, is 2 miles away.",
-    svg: "hall"
+    svg: "hall", image: "images/swarthmore.jpg"
   },
   {
     id: "cmu", name: "Carnegie Mellon", state: "PA", city: "Pittsburgh, PA",
@@ -324,7 +324,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-neutral housing and some first-year singles.",
     hrt: "on-campus", ship: true,
     careNote: "Claremont Colleges Student Health Services prescribes hormones (since 2023); the Mudd student plan (Aetna) covers gender-affirming treatment.",
-    svg: "hall"
+    svg: "hall", image: "images/mudd.jpg"
   },
   {
     id: "caltech", name: "Caltech", state: "CA", city: "Pasadena, CA",
@@ -337,7 +337,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "referral", ship: null,
     careNote: "Student Wellness refers students to St. John's Transgender Health Program, the LA LGBT Center, or UCLA for comprehensive care.",
-    svg: "dome"
+    svg: "dome", image: "images/caltech.jpg"
   },
   // ===================== IN THE GUIDE (beyond our tour) =====================
   // ---------- Massachusetts ----------
@@ -365,7 +365,7 @@ const COLLEGES_DATA = [
     transNote: "LGBTQA Resource Center with a list of nearby trans-competent clinics.",
     hrt: "ask", ship: null,
     careNote: "Couldn't confirm on-campus hormone care; the LGBTQA center lists several Boston clinics nearby. Ask.",
-    svg: "hall"
+    svg: "hall", image: "images/northeastern.jpg"
   },
   {
     id: "bu", name: "Boston University", state: "MA", city: "Boston, MA",
@@ -378,7 +378,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-affirming care team, and help paying for gender-affirming products.",
     hrt: "on-campus", ship: true,
     careNote: "Student Health Services provides hormone therapy; SHIP covers hormones and many surgeries.",
-    svg: "tower"
+    svg: "tower", image: "images/bu.jpg"
   },
   {
     id: "brandeis", name: "Brandeis University", state: "MA", city: "Waltham, MA",
@@ -391,7 +391,7 @@ const COLLEGES_DATA = [
     transNote: "Health center says trans care is fully part of its practice.",
     hrt: "on-campus", ship: null,
     careNote: "The Student Health Center has integrated transgender care into its practice. Ask what the student plan covers.",
-    svg: "hall"
+    svg: "hall", image: "images/brandeis.jpg"
   },
   {
     id: "wpi", name: "Worcester Polytechnic Institute", state: "MA", city: "Worcester, MA",
@@ -404,7 +404,7 @@ const COLLEGES_DATA = [
     transNote: "LGBTQIAP+ student support and group therapy.",
     hrt: "ask", ship: null,
     careNote: "Student Health Services provides or refers primary care. Ask whether hormones are managed on campus.",
-    svg: "hall"
+    svg: "hall", image: "images/wpi.jpg"
   },
   {
     id: "clark", name: "Clark University", state: "MA", city: "Worcester, MA",
@@ -417,7 +417,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "ask", ship: null,
     careNote: "Couldn't find Clark's health service details. Ask.",
-    svg: "hall"
+    svg: "hall", image: "images/clark.jpg"
   },
   {
     id: "umass", name: "UMass Amherst (Commonwealth Honors College)", state: "MA", city: "Amherst, MA",
@@ -430,7 +430,7 @@ const COLLEGES_DATA = [
     transNote: "The Stonewall Center for LGBTQ+ life.",
     hrt: "on-campus", ship: true,
     careNote: "University Health Services prescribes, gives and monitors hormones (since 2015); the student plan covers hormone therapy.",
-    svg: "tower"
+    svg: "tower", image: "images/umass.jpg"
   },
 
   // ---------- New York ----------
@@ -445,7 +445,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "on-campus", ship: null,
     careNote: "The Student Health Center now lists gender-affirming hormone treatment. It stopped this care abruptly in 2017, so ask how stable it is now.",
-    svg: "hall"
+    svg: "hall", image: "images/rit.jpg"
   },
   {
     id: "rochester", name: "University of Rochester", state: "NY", city: "Rochester, NY",
@@ -458,7 +458,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "on-campus", ship: true,
     careNote: "University Health Service starts or continues hormones; the student plan (Aetna) covers most gender-affirming services and medications.",
-    svg: "dome"
+    svg: "dome", image: "images/rochester.jpg"
   },
   {
     id: "bard", name: "Bard College", state: "NY", city: "Annandale-on-Hudson, NY",
@@ -471,7 +471,7 @@ const COLLEGES_DATA = [
     transNote: "Trans Resource Guide; health staff describe themselves as TGNC-affirming.",
     hrt: "ask", ship: null,
     careNote: "Health Services lists gender-affirming care and referrals. Ask whether hormones are prescribed on campus.",
-    svg: "hall"
+    svg: "hall", image: "images/bard.jpg"
   },
 
   // ---------- New Jersey ----------
@@ -486,7 +486,7 @@ const COLLEGES_DATA = [
     transNote: "Gender + Sexuality Resource Center.",
     hrt: "on-campus", ship: true,
     careNote: "University Health Services offers hormone therapy; the student plan covers hormones and surgery.",
-    svg: "tower"
+    svg: "tower", image: "images/princeton.jpg"
   },
   {
     id: "stevens", name: "Stevens Institute of Technology", state: "NJ", city: "Hoboken, NJ",
@@ -499,7 +499,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "ask", ship: null,
     careNote: "Couldn't find Stevens' gender-affirming care details. Ask.",
-    svg: "hall"
+    svg: "hall", image: "images/stevens.jpg"
   },
   {
     id: "rutgers", name: "Rutgers–New Brunswick (Honors College)", state: "NJ", city: "New Brunswick, NJ",
@@ -512,7 +512,7 @@ const COLLEGES_DATA = [
     transNote: "Center for Social Justice Education and LGBT Communities.",
     hrt: "on-campus", ship: true,
     careNote: "Student Health offers hormone therapy and monitoring for students on any insurance; SHIP covers continuous hormone therapy.",
-    svg: "hall"
+    svg: "hall", image: "images/rutgers.jpg"
   },
 
   // ---------- Pennsylvania ----------
@@ -527,7 +527,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-affirming care navigation appointments.",
     hrt: "continue", ship: null,
     careNote: "Health Services continues and supports hormone therapy; starting hormones goes through a trusted community partner.",
-    svg: "tower"
+    svg: "tower", image: "images/brynmawr.jpg"
   },
 
   // ---------- Maryland ----------
@@ -542,7 +542,7 @@ const COLLEGES_DATA = [
     transNote: "Office of Gender and Sexuality Resources.",
     hrt: "on-campus", ship: true,
     careNote: "Student Health & Well-Being prescribes hormones by informed consent, for students 18 and older; the student plan covers hormones.",
-    svg: "dome"
+    svg: "dome", image: "images/jhu.jpg"
   },
 
   // ---------- Illinois ----------
@@ -557,7 +557,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "on-campus", ship: null,
     careNote: "Student Health Service–Evanston now starts and refills hormones on site. Ask what the student plan covers.",
-    svg: "tower"
+    svg: "tower", image: "images/northwestern.jpg"
   },
   {
     id: "iit", name: "Illinois Institute of Technology", state: "IL", city: "Chicago, IL",
@@ -570,7 +570,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "ask", ship: null,
     careNote: "Couldn't find Illinois Tech's student health details. Ask.",
-    svg: "hall"
+    svg: "hall", image: "images/iit.jpg"
   },
   {
     id: "uic", name: "University of Illinois Chicago (Honors College)", state: "IL", city: "Chicago, IL",
@@ -583,7 +583,7 @@ const COLLEGES_DATA = [
     transNote: "Gender and Sexuality Center with a trans resource guide.",
     hrt: "ask", ship: true,
     careNote: "The CampusCare student plan covers gender-affirming treatment; UI Health on campus has LGBTQIA+-inclusive doctors. Ask how students start care.",
-    svg: "hall"
+    svg: "hall", image: "images/uic.jpg"
   },
 
   // ---------- Minnesota ----------
@@ -598,7 +598,7 @@ const COLLEGES_DATA = [
     transNote: "Queer/trans campus and community resource list.",
     hrt: "on-campus", ship: true,
     careNote: "The Hamre Center provides gender-affirming care by informed consent with no visit fees; the plan has covered it at the usual rate.",
-    svg: "hall"
+    svg: "hall", image: "images/macalester.jpg"
   },
   {
     id: "carleton", name: "Carleton College", state: "MN", city: "Northfield, MN",
@@ -611,7 +611,7 @@ const COLLEGES_DATA = [
     transNote: "Gender & Sexuality Center with a trans healthcare FAQ.",
     hrt: "referral", ship: true,
     careNote: "Student Health doesn't prescribe hormones; it refers to Northfield clinics and helps set up first visits. The Wellfleet student plan covers hormones.",
-    svg: "chapel"
+    svg: "chapel", image: "images/carleton.jpg"
   },
   {
     id: "umn", name: "University of Minnesota–Twin Cities", state: "MN", city: "Minneapolis, MN",
@@ -624,7 +624,7 @@ const COLLEGES_DATA = [
     transNote: "Gender and Sexuality Center for Queer and Trans Life.",
     hrt: "on-campus", ship: null,
     careNote: "Boynton Health runs a transgender health clinic: informed consent for students 18 and older, and it can take over existing hormone care.",
-    svg: "dome"
+    svg: "dome", image: "images/umn.jpg"
   },
 
   // ---------- Vermont ----------
@@ -639,7 +639,7 @@ const COLLEGES_DATA = [
     transNote: "Student Health has a WPATH-certified physician on staff.",
     hrt: "on-campus", ship: null,
     careNote: "Student Health prescribes hormones without referral, but usually after at least three visits.",
-    svg: "tower"
+    svg: "tower", image: "images/uvm.jpg"
   },
 
   // ---------- Washington ----------
@@ -654,7 +654,7 @@ const COLLEGES_DATA = [
     transNote: "Gender-affirming care listed across health and counseling.",
     hrt: "on-campus", ship: null,
     careNote: "Hall Health starts and manages hormone therapy. Ask what the student plan covers.",
-    svg: "tower"
+    svg: "tower", image: "images/uw.jpg"
   },
 
   // ---------- Oregon ----------
@@ -669,7 +669,7 @@ const COLLEGES_DATA = [
     transNote: "Trans and gender-nonconforming peer group and FAQ.",
     hrt: "on-campus", ship: null,
     careNote: "The Health & Counseling Center has in-house prescribers for hormones and does labs for off-campus providers.",
-    svg: "hall"
+    svg: "hall", image: "images/reed.jpg"
   },
 
   // ---------- California ----------
@@ -684,7 +684,7 @@ const COLLEGES_DATA = [
     transNote: "Ask about housing and name systems.",
     hrt: "on-campus", ship: true,
     careNote: "The Student Health Center starts and refills hormones; UC SHIP covers hormone therapy.",
-    svg: "tower"
+    svg: "tower", image: "images/ucsc.jpg"
   }
 ];
 
@@ -702,17 +702,17 @@ function getStarterState() {
       mit: "interested"
     },
     tours: {
-      brown: { planned: true, date: "August 2026 (Visited)" },
+      brown: { planned: true, date: "Feb 2027 (Winter Break)" },
       mit: { planned: false, date: "Feb 2027 (Presidents' Day)" }
     },
     careNotes: {},
     notes: [
       {
         id: "n-brown",
-        title: "Late-Summer Walk & Thayer Street",
+        title: "February Winter Break Preview",
         schoolId: "brown",
-        date: "2026-08-22",
-        body: "Loved the walkable feel between College Hill and Thayer Street. Plenty of spots to sit and read—definitely keeping it high on our list.",
+        date: "2026-12-25",
+        body: "Planning to visit during February winter break—want to walk College Hill, check out Thayer Street, and get a feel for the campus.",
         photo: ""
       },
       {

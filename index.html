@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -181,8 +181,9 @@
         <div class="filter-group">
           <span class="filter-label">filter care</span>
           <button class="pill active" data-care-filter="all">All Schools</button>
-          <button class="pill" data-care-filter="on-campus">On-Campus HRT</button>
-          <button class="pill" data-care-filter="ship">SHIP Covers Care</button>
+          <button class="pill" data-care-filter="on-campus">HRT on campus</button>
+          <button class="pill" data-care-filter="refills">Refills on campus</button>
+          <button class="pill" data-care-filter="ship">SHIP covers HRT</button>
         </div>
       </div>
 
@@ -200,6 +201,9 @@
             </li>
             <li>Are there trans-competent primary care providers and counselors currently accepting new student
               patients?</li>
+            <li>Do you start hormones for an 18-year-old? Some federal rules and some clinics now draw the line at 19,
+              so ask for the age policy in writing.</li>
+            <li>How long is the wait for a first gender-affirming care visit?</li>
           </ul>
         </details>
       </div>
@@ -209,14 +213,27 @@
     <section id="page-open-doors" class="page">
       <div class="page-intro">
         <h1>open doors</h1>
-        <p>Car-free, walkable, transit-friendly colleges across affirming states—including Mount Holyoke College and
-          other broad options to browse without pressure.</p>
+        <p>Colleges in affirming states, each with its town vibe, social fit and trans care. Our own tour list comes
+          first; the rest of the guide follows. Browse without pressure.</p>
       </div>
 
       <div class="toolbar">
         <div class="filter-group">
           <span class="filter-label">state</span>
           <div id="open-doors-state-pills" class="quick-states"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">show</span>
+          <button class="pill active" data-scope-filter="all">All schools</button>
+          <button class="pill" data-scope-filter="tour">Our tour only</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">social fit</span>
+          <button class="pill active" data-fit-filter="all">All</button>
+          <button class="pill" data-fit-filter="activist">Left, activist</button>
+          <button class="pill" data-fit-filter="debate">Debate-everything</button>
+          <button class="pill" data-fit-filter="nerdy">Nerdy</button>
+          <button class="pill" data-fit-filter="mixed">Mixed</button>
         </div>
         <label class="checkbox-label">
           <input type="checkbox" id="carfree-only-toggle" checked />

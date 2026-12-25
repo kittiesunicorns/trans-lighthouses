@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home4/unicorn/public_html/lighthouses/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f index.html style.css script.js $DEPLOYPATH
+    - /bin/cp -Rf images $DEPLOYPATH

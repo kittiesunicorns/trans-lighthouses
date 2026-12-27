@@ -18,6 +18,7 @@ Live at [translighthouses.com](https://translighthouses.com).
 | `index.html` | Page structure and copy |
 | `script.js` | All the data (states and colleges) at the top, then the page logic |
 | `style.css` | Design: type, colors, spacing, pill tags |
+| `favicon.svg` | Lighthouse browser tab icon |
 | `images/` | Campus photos (`<school id>.jpg`); schools without one get a drawn building |
 | `.cpanel.yml` | Deploy steps for the HostGator/cPanel host |
 

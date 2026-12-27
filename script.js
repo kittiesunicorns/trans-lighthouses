@@ -52,8 +52,8 @@ const TOUR_HEADINGS = {
   guide: "More in the guide"
 };
 const FOCUS_LABELS = {
-  "hands-on": "Hands-on security",
-  mixed: "Some security",
+  "hands-on": "High practicum",
+  mixed: "Some practicum",
   theory: "Theory-heavy"
 };
 
@@ -66,7 +66,7 @@ const COLLEGES_DATA = [
     vibe: "Collaborative STEM powerhouse with a deep hacker and maker culture.",
     focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "nerdy",
-    fitNote: "Problem sets in groups, pranks (\"hacks\") as folk art, and plenty of students who think like P.",
+    fitNote: "Problem sets in groups, pranks (\"hacks\") as folk art, and plenty of deeply curious, inventive students.",
     town: { name: "Cambridge", size: "City, ~118,000", vibe: "Dense and walkable, with Kendall and Central Squares at the door and Boston across the river. MIT is one big part of a tech-and-biotech city, not the whole town." },
     transNote: "Chosen name and pronoun systems, gender-inclusive housing, and an active LBGTQ+ Services office.",
     hrt: "on-campus", ship: true,

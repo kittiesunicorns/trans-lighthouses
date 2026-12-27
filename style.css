@@ -394,6 +394,18 @@ a {
   color: var(--ink);
 }
 
+.home-guide-list {
+  margin: 1.1rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.home-guide-list li::marker {
+  color: var(--trans-blue);
+}
+
 .letter-signoff {
   margin-top: 1.5rem;
 }

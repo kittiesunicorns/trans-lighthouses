@@ -32,7 +32,10 @@ Edit `COLLEGES_DATA` near the top of `script.js`. Each entry looks like this:
   size: "~4,500", accept: "~5%",            // approximate; check the Common Data Set
   carFree: true, transit: "MBTA Red Line",
   vibe: "One-line description.",
-  tour: "tour",        // "tour" (on our tour) | "fall" (fall, maybe) | "guide" (in the guide)
+  tour: "tour",        // "tour" (on our tour) | "maybe" (possible stop) | "guide" (in the guide)
+  focus: "hands-on",   // "hands-on" | "mixed" (shown as "Some security") | "theory"
+  focusNote: "Why it gets that learning-style tag.",
+  womens: true,        // only for women's colleges
   fit: "nerdy",        // "activist" | "debate" | "nerdy" | "mixed"
   fitNote: "What the social scene is like.",
   town: { name: "Cambridge", size: "City, ~118,000", vibe: "What the town around campus feels like." },
@@ -46,6 +49,19 @@ Edit `COLLEGES_DATA` near the top of `script.js`. Each entry looks like this:
 ```
 
 A new state also needs an entry in `STATES_DATA`.
+
+## The tagging system
+
+Each school card carries pastel pill tags in four families:
+
+| Family | Tags | Meaning |
+| --- | --- | --- |
+| Learning style | Hands-on security · Some security · Theory-heavy | How much students *do* security work: hacking teams, security majors, co-ops, labs |
+| Social fit | Left, activist · Debate-everything · Nerdy · Mixed crowd | What the student culture feels like |
+| Trans care | HRT on campus · HRT refills on campus · HRT by referral · ask on tour; SHIP covers HRT · SHIP: ask | What the health service and student plan do |
+| Status | On our tour · Maybe · In the guide; Women's college | Where a school sits for our trips, plus school type |
+
+Open doors can filter by learning style and social fit, show our tour only, and hide women's colleges.
 
 ## How the care marks are checked
 

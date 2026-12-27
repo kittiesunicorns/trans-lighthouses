@@ -1040,3 +1040,9 @@ button, input, select, textarea { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ## LEARNING STYLE + WOMEN'S COLLEGE TAGS */
+.mini-tag.focus-hands-on { background: #D3F4EF; color: #0D5650; }
+.mini-tag.focus-mixed { background: #F1F1F5; color: #44475A; }
+.mini-tag.focus-theory { background: #EAE7F2; color: #4A4560; }
+.mini-tag.womens-tag { background: #FBE7F4; color: #7A2A62; }

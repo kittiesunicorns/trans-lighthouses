@@ -3,7 +3,9 @@
    Edit or expand these arrays to add more states, schools, or policy notes.
 
    College fields:
-     tour:      "tour" (on our tour list) | "fall" (fall, maybe) | "guide" (in the guide, not on our tour)
+     tour:      "tour" (on our tour list) | "maybe" (possible tour stop) | "guide" (in the guide, not on our tour)
+     focus:     learning style for CS/security: "hands-on" | "mixed" | "theory"; focusNote says why
+     womens:    true for women's colleges
      fit:       social fit: "activist" | "debate" | "nerdy" | "mixed"
      town:      { name, size, vibe } — the town around the campus
      hrt:       "on-campus" (started and managed at student health) | "continue" (refills/monitoring on campus,
@@ -40,14 +42,19 @@ const FIT_LABELS = {
 
 const TOUR_LABELS = {
   tour: "On our tour",
-  fall: "Fall, maybe",
+  maybe: "Maybe",
   guide: "In the guide"
 };
-const TOUR_ORDER = ["tour", "fall", "guide"];
+const TOUR_ORDER = ["tour", "maybe", "guide"];
 const TOUR_HEADINGS = {
   tour: "On our tour",
-  fall: "Fall, maybe",
+  maybe: "Maybe",
   guide: "More in the guide"
+};
+const FOCUS_LABELS = {
+  "hands-on": "Hands-on security",
+  mixed: "Some security",
+  theory: "Theory-heavy"
 };
 
 const COLLEGES_DATA = [
@@ -57,7 +64,8 @@ const COLLEGES_DATA = [
     color: "#A31F34", accent: "#8A8B8C", size: "~4,500", accept: "~5%",
     carFree: true, transit: "MBTA Red Line (Kendall/MIT)",
     vibe: "Collaborative STEM powerhouse with a deep hacker and maker culture.",
-    tour: "tour", fit: "nerdy",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "nerdy",
     fitNote: "Problem sets in groups, pranks (\"hacks\") as folk art, and plenty of students who think like P.",
     town: { name: "Cambridge", size: "City, ~118,000", vibe: "Dense and walkable, with Kendall and Central Squares at the door and Boston across the river. MIT is one big part of a tech-and-biotech city, not the whole town." },
     transNote: "Chosen name and pronoun systems, gender-inclusive housing, and an active LBGTQ+ Services office.",
@@ -70,7 +78,8 @@ const COLLEGES_DATA = [
     color: "#A51C30", accent: "#1E1E1E", size: "~7,100", accept: "~4%",
     carFree: true, transit: "MBTA Red Line (Harvard Square)",
     vibe: "The famous one, with deep math and CS and every resource you can name.",
-    tour: "tour", fit: "mixed",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "mixed",
     fitNote: "A real prep-and-finance crowd sits beside a strong queer and activist community. A sure voice can shape it.",
     town: { name: "Cambridge (Harvard Square)", size: "City, ~118,000", vibe: "Bookshops, cafes and street music in the Square, two Red Line stops from MIT. Busy with tourists by day." },
     transNote: "Gender-inclusive housing and a Harvard College Queer Students and Allies community.",
@@ -83,6 +92,7 @@ const COLLEGES_DATA = [
     color: "#3172AE", accent: "#002E6D", size: "~6,800", accept: "~10%",
     carFree: true, transit: "MBTA Green Line (Medford/Tufts)",
     vibe: "Hilltop campus with strong engineering, a quirky streak, and a dual degree with NEC for musicians.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "tour", fit: "activist",
     fitNote: "Engaged, left-leaning, and friendly. The NEC dual degree is a real path for a serious pianist.",
     town: { name: "Somerville and Medford", size: "Small cities, ~80,000 and ~60,000", vibe: "Somerville is young, artsy and queer-friendly, with Davis Square a walk away. The Green Line runs into Boston." },
@@ -96,7 +106,8 @@ const COLLEGES_DATA = [
     color: "#0D2C6C", accent: "#90A4D4", size: "~2,400", accept: "~14%",
     carFree: true, transit: "Commuter Rail + college bus to Boston/MIT",
     vibe: "Women's college with strong math, cross-registration at MIT, and a lake campus.",
-    tour: "tour", fit: "activist",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.", womens: true,
+    tour: "guide", fit: "activist",
     fitNote: "Ambitious, outspoken and politically engaged. Admits trans women. Ask how nonbinary students fit in.",
     town: { name: "Wellesley", size: "Suburb, ~29,000", vibe: "A quiet, well-off town. Social life lives on campus or in Boston, about 40 minutes away by train or college bus." },
     transNote: "Admits trans women; ask about current policy for nonbinary students.",
@@ -109,6 +120,7 @@ const COLLEGES_DATA = [
     color: "#005EB8", accent: "#F4AA00", size: "~350", accept: "~14%",
     carFree: true, transit: "Commuter Rail (Needham) + shuttles",
     vibe: "Tiny engineering school where nearly every class is a hands-on project.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "tour", fit: "nerdy",
     fitNote: "Makers and tinkerers, very collaborative. Engineering only, so math and CS come through that lens.",
     town: { name: "Needham", size: "Suburb, ~32,000", vibe: "Quiet and leafy. Olin shares a border with Babson; Boston is a train ride away." },
@@ -122,7 +134,8 @@ const COLLEGES_DATA = [
     color: "#3F1F69", accent: "#B8A9C9", size: "~1,900", accept: "~9%",
     carFree: true, transit: "Walkable town + free Five College bus",
     vibe: "Open curriculum, small seminars, and a strong math department.",
-    tour: "tour", fit: "activist",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "activist",
     fitNote: "Thoughtful and progressive. Five College cross-registration widens the pool of peers.",
     town: { name: "Amherst", size: "College town, ~40,000 with students", vibe: "A classic college town, built around the Five Colleges. Northampton, with its large queer community, is a free bus ride away. Quiet compared to NYC." },
     transNote: "Gender-inclusive housing, Queer Resource Center, and the Five College queer community.",
@@ -135,8 +148,9 @@ const COLLEGES_DATA = [
     color: "#002855", accent: "#F2A900", size: "~2,500", accept: "~23%",
     carFree: true, transit: "Amtrak Valley Flyer + free Five College bus",
     vibe: "Women's college with a strong math department and one of the most visible trans communities anywhere.",
-    tour: "fall", fit: "activist",
-    fitNote: "Admits trans women. Activist, artsy and very queer. A fall visit, depending on timing.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.", womens: true,
+    tour: "guide", fit: "activist",
+    fitNote: "Admits trans women. Activist, artsy and very queer.",
     town: { name: "Northampton", size: "Small city, ~29,000", vibe: "Famously queer-friendly, with a walkable downtown of cafes, music venues and bookshops right off campus." },
     transNote: "Trans and Nonbinary Alliance, a Resource Center for Sexuality and Gender, and a binder library at the health center.",
     hrt: "on-campus", ship: null,
@@ -150,6 +164,7 @@ const COLLEGES_DATA = [
     color: "#4E3629", accent: "#ED1C24", size: "~7,100", accept: "~5%",
     carFree: true, transit: "Walkable College Hill + RIPTA; Amtrak to NYC",
     vibe: "Open curriculum, creative and self-directed, right above Thayer Street.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "tour", fit: "activist",
     fitNote: "Left, activist and unusually free to design your own path. RISD next door.",
     town: { name: "Providence", size: "City, ~190,000", vibe: "A real small city with a strong arts scene and RISD next door. Thayer Street and Wickenden have cafes and late-night food. Amtrak runs to NYC in about 3 hours." },
@@ -165,7 +180,8 @@ const COLLEGES_DATA = [
     color: "#00356B", accent: "#286DC0", size: "~6,600", accept: "~5%",
     carFree: true, transit: "Metro-North to Grand Central (~2 hrs)",
     vibe: "Residential colleges, deep humanities, and strong math. A short ride from home.",
-    tour: "tour", fit: "activist",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "activist",
     fitNote: "Engaged, progressive and articulate, with a sizable prep crowd in the mix.",
     town: { name: "New Haven", size: "City, ~135,000", vibe: "A small city with Yale woven through downtown: theaters, famous pizza, and a lively arts scene. Metro-North makes NYC an easy weekend." },
     transNote: "Gender-inclusive housing, an Office of LGBTQ Resources, and student-run trans guides.",
@@ -178,7 +194,8 @@ const COLLEGES_DATA = [
     color: "#D31145", accent: "#2C2A29", size: "~3,200", accept: "~16%",
     carFree: true, transit: "Walkable Main Street + regional bus",
     vibe: "Artsy, intellectually curious, open-minded liberal arts community.",
-    tour: "tour", fit: "activist",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "activist",
     fitNote: "Left, activist, artsy. A big queer and trans presence for a small school.",
     town: { name: "Middletown", size: "Small city, ~47,000", vibe: "Main Street, with diners and cafes, is a short walk downhill. Social life centers on campus; Hartford and New Haven are about 30 minutes away." },
     transNote: "All-gender housing, a Resource Center, and a welcoming campus culture.",
@@ -193,6 +210,7 @@ const COLLEGES_DATA = [
     color: "#1D4F91", accent: "#B9D9EB", size: "~8,900", accept: "~4%",
     carFree: true, transit: "1 train (116th St–Columbia)",
     vibe: "A real campus inside Manhattan, with the Core Curriculum and strong math and CS.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "tour", fit: "activist",
     fitNote: "Intense, political and very much in the city. Barnard is across the street.",
     town: { name: "Morningside Heights, Manhattan", size: "NYC, ~8.3 million", vibe: "Home turf, with a gated quad, Riverside Park and the 1 train. The whole city is an extension of campus." },
@@ -206,9 +224,10 @@ const COLLEGES_DATA = [
     color: "#57068C", accent: "#B8A9C9", size: "~29,000", accept: "~8%",
     carFree: true, transit: "Every major subway line",
     vibe: "A campus without walls, centered on Washington Square Park.",
+    focus: "hands-on", focusNote: "Tandon (in Brooklyn) was one of the first schools with undergrad security; its student-run OSIRIS lab plays CTFs every weekend and runs CSAW.",
     tour: "tour", fit: "activist",
     fitNote: "Big, independent and very queer-friendly. You have to build your own community.",
-    town: { name: "Greenwich Village, Manhattan", size: "NYC, ~8.3 million", vibe: "The Village is the campus. Lots of freedom, not much of a bubble." },
+    town: { name: "Greenwich Village, Manhattan", size: "NYC, ~8.3 million", vibe: "The Village is the campus. Lots of freedom, not much of a bubble. Engineering and security live at Tandon in Downtown Brooklyn, a few subway stops away." },
     transNote: "Strong LGBTQ+ campus policies and extensive NYC healthcare access.",
     hrt: "ask", ship: null,
     careNote: "Couldn't confirm on-campus hormone care at the Student Health Center; NYU Langone's transgender health program is nearby. Ask on the tour.",
@@ -219,6 +238,7 @@ const COLLEGES_DATA = [
     color: "#7A1F32", accent: "#C4A962", size: "~900", accept: "~13%",
     carFree: true, transit: "6 train (Astor Pl), R/W (8th St)",
     vibe: "Tiny, rigorous school of engineering, art, and architecture.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "tour", fit: "nerdy",
     fitNote: "Intense and small, with very hard engineering. Narrow: no broad liberal arts.",
     town: { name: "East Village, Manhattan", size: "NYC, ~8.3 million", vibe: "Astor Place, the East Village and downtown, all at the door. There's no campus bubble at all." },
@@ -232,7 +252,8 @@ const COLLEGES_DATA = [
     color: "#64001E", accent: "#AFAFAF", size: "~2,450", accept: "~19%",
     carFree: true, transit: "Metro-North to Grand Central (~2 hrs)",
     vibe: "Quirky, artsy liberal arts college with a big, beautiful campus.",
-    tour: "tour", fit: "activist",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "activist",
     fitNote: "Left, queer, creative, and comfortable being odd.",
     town: { name: "Poughkeepsie", size: "Small city, ~32,000", vibe: "Campus is its own world; the Arlington strip beside it has cafes and pizza. The town itself is quiet. Metro-North gets you home." },
     transNote: "Gender-inclusive housing and an LGBTQ center.",
@@ -247,7 +268,8 @@ const COLLEGES_DATA = [
     color: "#7A0019", accent: "#A3A3A3", size: "~1,650", accept: "~7%",
     carFree: true, transit: "SEPTA Regional Rail to Philadelphia (~25 min)",
     vibe: "Small, intensely academic liberal arts college with a garden-like campus.",
-    tour: "tour", fit: "activist",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "activist",
     fitNote: "Brainy and activist, with a famously heavy workload. Shares classes with Haverford and Bryn Mawr.",
     town: { name: "Swarthmore", size: "Borough, ~6,500", vibe: "Tiny and quiet, with a train station right at the edge of campus. Philadelphia is 25 minutes away." },
     transNote: "Chosen name and pronouns carry into health records.",
@@ -260,6 +282,7 @@ const COLLEGES_DATA = [
     color: "#C41230", accent: "#6D6E71", size: "~7,500", accept: "~11%",
     carFree: true, transit: "Pittsburgh PRT buses",
     vibe: "Top-tier CS, robotics and math, with a real arts side.",
+    focus: "hands-on", focusNote: "Home of the Plaid Parliament of Pwning, the record nine-time DEF CON Capture-the-Flag champions, and the CyLab security institute.",
     tour: "tour", fit: "nerdy",
     fitNote: "Hardworking and quirky, with CS at its core. Mostly apolitical.",
     town: { name: "Pittsburgh (Oakland/Squirrel Hill)", size: "City, ~300,000", vibe: "An affordable city of neighborhoods with a growing tech scene. Squirrel Hill and Oakland are walkable; buses cover the rest." },
@@ -275,7 +298,8 @@ const COLLEGES_DATA = [
     color: "#800000", accent: "#767676", size: "~7,500", accept: "~5%",
     carFree: true, transit: "Metra Electric + CTA buses to the Loop",
     vibe: "Gothic quads, big ideas, and math and physics intensity.",
-    tour: "tour", fit: "debate",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
+    tour: "guide", fit: "debate",
     fitNote: "A debate-everything, free-speech culture, more contrarian than activist. Some kids love it.",
     town: { name: "Hyde Park, Chicago", size: "Chicago, ~2.7 million", vibe: "A leafy lakefront neighborhood a bit apart from downtown. The Metra reaches the Loop in about 15 minutes." },
     transNote: "LGBTQ Student Life office and a student wellness center with LGBTQ+-identified staff.",
@@ -290,6 +314,7 @@ const COLLEGES_DATA = [
     color: "#003262", accent: "#FDB515", size: "~33,000", accept: "~11%",
     carFree: true, transit: "BART (Downtown Berkeley)",
     vibe: "Huge public research university with top CS and math.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "activist",
     fitNote: "Famously political and left. Big, so you find your people in clubs and co-ops.",
     town: { name: "Berkeley", size: "City, ~120,000", vibe: "Dense, political and walkable, with BART to San Francisco in about 25 minutes." },
@@ -304,6 +329,7 @@ const COLLEGES_DATA = [
     color: "#8C1515", accent: "#2E2D29", size: "~7,800", accept: "~4%",
     carFree: true, transit: "Marguerite shuttle + Caltrain",
     vibe: "A huge, sunny campus with world-class CS.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Startup and preprofessional energy alongside a strong queer community. A sure voice can shape it.",
     town: { name: "Palo Alto", size: "Suburban city, ~68,000", vibe: "Well-off and quiet, with Silicon Valley all around. Caltrain to San Francisco takes about an hour." },
@@ -318,6 +344,7 @@ const COLLEGES_DATA = [
     color: "#333333", accent: "#FDB913", size: "~900", accept: "~13%",
     carFree: true, transit: "Walkable Claremont Colleges + Metrolink to LA",
     vibe: "Small STEM college with a deep core in math, CS and physics.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "nerdy",
     fitNote: "Quirky, collaborative and very nerdy. Pomona and the other Claremont colleges are steps away.",
     town: { name: "Claremont", size: "Small city, ~37,000", vibe: "A tree-lined \"village\" town built around five colleges. Metrolink reaches LA in about an hour." },
@@ -331,6 +358,7 @@ const COLLEGES_DATA = [
     color: "#FF6C0C", accent: "#003865", size: "~1,000", accept: "~3%",
     carFree: true, transit: "Metro A Line (Lake) + walkable Pasadena",
     vibe: "Tiny, ferociously rigorous science and math school.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "nerdy",
     fitNote: "The nerdiest of the nerdy. Collaborative house system and an honor code.",
     town: { name: "Pasadena", size: "City, ~135,000", vibe: "Leafy and walkable, with Old Pasadena close by and the Metro into Los Angeles." },
@@ -346,6 +374,7 @@ const COLLEGES_DATA = [
     color: "#003B71", accent: "#85B0D9", size: "~2,200", accept: "~38%",
     carFree: true, transit: "Free Five College bus",
     vibe: "Gender-diverse women's college with strong STEM and a deeply supportive community.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.", womens: true,
     tour: "guide", fit: "activist",
     fitNote: "Admits trans women and nonbinary students, and has done so since 2014. Activist, warm and very queer.",
     town: { name: "South Hadley", size: "Town, ~18,000", vibe: "Quiet and green. Amherst and Northampton are a free bus ride away for cafes and community." },
@@ -359,7 +388,8 @@ const COLLEGES_DATA = [
     color: "#C8102E", accent: "#000000", size: "~20,000", accept: "~6%",
     carFree: true, transit: "MBTA Green + Orange Lines",
     vibe: "Big city campus built around paid co-op jobs, with strong CS.",
-    tour: "guide", fit: "mixed",
+    focus: "hands-on", focusNote: "A dedicated BS in Cybersecurity built around paid co-op jobs.",
+    tour: "tour", fit: "mixed",
     fitNote: "Career-minded and busy. Queer community is there; you seek it out.",
     town: { name: "Boston (Fenway)", size: "City, ~650,000", vibe: "Right in the city, between the Fenway and the museums, with two subway lines at the door." },
     transNote: "LGBTQA Resource Center with a list of nearby trans-competent clinics.",
@@ -372,6 +402,7 @@ const COLLEGES_DATA = [
     color: "#CC0000", accent: "#2D2926", size: "~18,000", accept: "~11%",
     carFree: true, transit: "MBTA Green Line (B branch)",
     vibe: "Huge urban research university strung along Commonwealth Avenue.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Big and varied; find your people through clubs and housing.",
     town: { name: "Boston (Back Bay/Allston)", size: "City, ~650,000", vibe: "A long city campus on the Charles River, with Kenmore Square and Back Bay close by." },
@@ -385,6 +416,7 @@ const COLLEGES_DATA = [
     color: "#003478", accent: "#7FA7D4", size: "~3,600", accept: "~39%",
     carFree: true, transit: "Commuter Rail (Brandeis/Roberts stop)",
     vibe: "Mid-sized research university with a social-justice streak.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "activist",
     fitNote: "Progressive and earnest, with strong science.",
     town: { name: "Waltham", size: "Small city, ~65,000", vibe: "Moody Street has restaurants and a movie house; Boston is about 25 minutes by train." },
@@ -398,6 +430,7 @@ const COLLEGES_DATA = [
     color: "#AC2B37", accent: "#A9B0B7", size: "~5,300", accept: "~58%",
     carFree: true, transit: "Commuter Rail to Boston (~1.5 hrs) + WRTA buses",
     vibe: "Project-based engineering and CS, with teams solving real problems.",
+    focus: "hands-on", focusNote: "Project-based degree: every student does major real-world projects.",
     tour: "guide", fit: "nerdy",
     fitNote: "Hands-on, collaborative and known for a large queer community.",
     town: { name: "Worcester", size: "City, ~205,000", vibe: "New England's second-biggest city, with a growing food and arts scene and lots of colleges." },
@@ -411,6 +444,7 @@ const COLLEGES_DATA = [
     color: "#C8102E", accent: "#1C1C1C", size: "~2,300", accept: "~45%",
     carFree: true, transit: "Commuter Rail to Boston + WRTA buses",
     vibe: "Small research university with a strong social-justice bent.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "activist",
     fitNote: "Progressive and queer-friendly, with lots of student activism.",
     town: { name: "Worcester (Main South)", size: "City, ~205,000", vibe: "A working-class neighborhood near downtown Worcester; the college is deeply tied into it." },
@@ -424,6 +458,7 @@ const COLLEGES_DATA = [
     color: "#881C1C", accent: "#212721", size: "~24,000", accept: "~60%",
     carFree: true, transit: "Free PVTA/Five College buses",
     vibe: "Big public flagship with an honors college and Five College access.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Huge and varied. The Stonewall Center anchors queer life.",
     town: { name: "Amherst", size: "College town, ~40,000 with students", vibe: "The Five College hub; Northampton is a bus ride away." },
@@ -439,7 +474,8 @@ const COLLEGES_DATA = [
     color: "#F76902", accent: "#513127", size: "~14,000", accept: "~70%",
     carFree: true, transit: "RTS buses (campus is suburban)",
     vibe: "Tech-heavy university with strong computing and game design.",
-    tour: "guide", fit: "nerdy",
+    focus: "hands-on", focusNote: "Created the first department devoted solely to computing security (2012); the BS includes co-ops and competition teams.",
+    tour: "maybe", fit: "nerdy",
     fitNote: "Gamers, coders and makers, with a big Deaf community through NTID. Has an autism support program.",
     town: { name: "Henrietta, near Rochester", size: "Rochester city, ~210,000", vibe: "A suburban campus south of the city; Rochester itself has music and a good food scene, but buses are thin." },
     transNote: "Ask about housing and name systems.",
@@ -452,6 +488,7 @@ const COLLEGES_DATA = [
     color: "#003B71", accent: "#FFD100", size: "~6,800", accept: "~36%",
     carFree: true, transit: "Campus shuttles + RTS buses",
     vibe: "Research university with an open curriculum, strong sciences, and the Eastman School of Music.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "nerdy",
     fitNote: "Quietly brainy. Eastman makes it a real option for serious musicians.",
     town: { name: "Rochester", size: "City, ~210,000", vibe: "A mid-sized city on the Genesee River. Shuttles link campus to downtown and Eastman." },
@@ -465,6 +502,7 @@ const COLLEGES_DATA = [
     color: "#C8102E", accent: "#1C1C1C", size: "~1,900", accept: "~55%",
     carFree: false, transit: "Campus shuttle to Amtrak (Rhinecliff); rural",
     vibe: "Artsy, intense liberal arts college with a Conservatory double degree.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "activist",
     fitNote: "Artsy, left and queer. Rural, so the community is the whole world.",
     town: { name: "Annandale-on-Hudson", size: "Rural Hudson Valley", vibe: "Woods and river views; tiny Tivoli and Red Hook are nearby. Not for those who need a city." },
@@ -480,6 +518,7 @@ const COLLEGES_DATA = [
     color: "#E77500", accent: "#121212", size: "~5,600", accept: "~4%",
     carFree: true, transit: "NJ Transit (the Dinky to Princeton Junction)",
     vibe: "Undergrad-focused research university with superb math.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "mixed",
     fitNote: "Eating clubs and a polished, preppy streak, alongside a strong Gender + Sexuality Resource Center.",
     town: { name: "Princeton", size: "Town, ~31,000", vibe: "A pretty, well-off town wrapped around campus; NYC is about 75 minutes by train." },
@@ -493,7 +532,8 @@ const COLLEGES_DATA = [
     color: "#A32638", accent: "#63666A", size: "~4,000", accept: "~46%",
     carFree: true, transit: "PATH to Manhattan",
     vibe: "Engineering and tech school on a bluff over the Hudson.",
-    tour: "guide", fit: "nerdy",
+    focus: "hands-on", focusNote: "Ranked #10 for cybersecurity in College Transitions' 2026 list.",
+    tour: "maybe", fit: "nerdy",
     fitNote: "Practical and career-minded.",
     town: { name: "Hoboken", size: "Small city, ~60,000", vibe: "Dense and walkable, one PATH stop from Manhattan." },
     transNote: "Ask about housing and name systems.",
@@ -506,6 +546,7 @@ const COLLEGES_DATA = [
     color: "#CC0033", accent: "#5F6A72", size: "~36,000", accept: "~65%",
     carFree: true, transit: "NJ Transit Northeast Corridor + campus buses",
     vibe: "Huge public flagship with strong CS and an honors college.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Big and diverse. Spread over several campuses linked by buses.",
     town: { name: "New Brunswick", size: "City, ~55,000", vibe: "A college-heavy small city on the train line between NYC and Philadelphia." },
@@ -521,6 +562,7 @@ const COLLEGES_DATA = [
     color: "#FFC72C", accent: "#4B3F72", size: "~1,400", accept: "~34%",
     carFree: true, transit: "SEPTA Regional Rail to Philadelphia",
     vibe: "Women's college with a famous math tradition and shared classes with Haverford and Swarthmore.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.", womens: true,
     tour: "guide", fit: "activist",
     fitNote: "Admits trans women. Intellectual, progressive and close-knit.",
     town: { name: "Bryn Mawr (Main Line)", size: "Suburb", vibe: "A leafy Main Line suburb with a train straight into Philadelphia." },
@@ -536,6 +578,7 @@ const COLLEGES_DATA = [
     color: "#002D72", accent: "#68ACE5", size: "~6,000", accept: "~6%",
     carFree: true, transit: "JHU shuttles + MARC/Amtrak to DC and NYC",
     vibe: "Research powerhouse with Peabody Conservatory double degrees.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Hardworking, preprofessional and research-driven.",
     town: { name: "Baltimore (Charles Village)", size: "City, ~570,000", vibe: "A real city of rowhouse neighborhoods; campus sits in a leafy pocket." },
@@ -551,6 +594,7 @@ const COLLEGES_DATA = [
     color: "#4E2A84", accent: "#B6ACD1", size: "~8,800", accept: "~7%",
     carFree: true, transit: "CTA Purple Line + Metra",
     vibe: "Lakefront research university with the Bienen School of Music.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Ambitious and preprofessional, with heavy Greek life.",
     town: { name: "Evanston", size: "City, ~75,000", vibe: "A walkable lakeside city just north of Chicago; the Purple Line runs into town." },
@@ -564,6 +608,7 @@ const COLLEGES_DATA = [
     color: "#CC0000", accent: "#5F6062", size: "~3,300", accept: "~60%",
     carFree: true, transit: "CTA Green + Red Lines",
     vibe: "Tech university on a landmark Mies van der Rohe campus.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "nerdy",
     fitNote: "Small, practical and STEM-focused.",
     town: { name: "Bronzeville, Chicago", size: "Chicago, ~2.7 million", vibe: "South of the Loop, with two L lines nearby." },
@@ -577,6 +622,7 @@ const COLLEGES_DATA = [
     color: "#001E62", accent: "#D50032", size: "~22,000", accept: "~79%",
     carFree: true, transit: "CTA Blue + Pink Lines",
     vibe: "Diverse public research university with its own medical center.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "One of the most diverse campuses in the country.",
     town: { name: "Near West Side, Chicago", size: "Chicago, ~2.7 million", vibe: "Next to Little Italy and Pilsen; the Loop is minutes away." },
@@ -592,6 +638,7 @@ const COLLEGES_DATA = [
     color: "#01426A", accent: "#D44420", size: "~2,000", accept: "~28%",
     carFree: true, transit: "Metro Transit A Line + buses",
     vibe: "Urban liberal arts college with a global, activist bent.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "activist",
     fitNote: "Engaged, internationally minded and very left.",
     town: { name: "St. Paul (Mac-Groveland)", size: "Twin Cities, ~3.7 million metro", vibe: "A friendly neighborhood of cafes and bookshops in a big metro." },
@@ -605,6 +652,7 @@ const COLLEGES_DATA = [
     color: "#003069", accent: "#F2A900", size: "~2,000", accept: "~20%",
     carFree: true, transit: "Walkable town; bus links to the Twin Cities",
     vibe: "Quirky, collaborative liberal arts college with strong math and CS.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "nerdy",
     fitNote: "Famously quirky and cooperative.",
     town: { name: "Northfield", size: "Small town, ~20,000", vibe: "A small river town with a charming downtown; the Twin Cities are about an hour away." },
@@ -618,6 +666,7 @@ const COLLEGES_DATA = [
     color: "#7A0019", accent: "#FFCC33", size: "~40,000", accept: "~77%",
     carFree: true, transit: "Metro Green Line light rail",
     vibe: "Huge public research university with strong CS and math.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Big and varied, in a state with trans refuge laws.",
     town: { name: "Minneapolis", size: "City, ~425,000", vibe: "A big, bikeable city; light rail links campus to both downtowns." },
@@ -633,6 +682,7 @@ const COLLEGES_DATA = [
     color: "#154734", accent: "#FFD416", size: "~11,000", accept: "~60%",
     carFree: true, transit: "Walkable Burlington + GMT buses",
     vibe: "Outdoorsy public university on a hill over Lake Champlain.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "activist",
     fitNote: "Crunchy, progressive and outdoorsy.",
     town: { name: "Burlington", size: "Small city, ~45,000", vibe: "Church Street, the lake and mountains, all walkable. Long winters." },
@@ -648,6 +698,7 @@ const COLLEGES_DATA = [
     color: "#4B2E83", accent: "#B7A57A", size: "~37,000", accept: "~43%",
     carFree: true, transit: "Link light rail (U District)",
     vibe: "Huge public research university with top CS.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "mixed",
     fitNote: "Big and progressive; CS is very competitive to get into.",
     town: { name: "Seattle (U District)", size: "City, ~750,000", vibe: "A lively student neighborhood; light rail reaches downtown and Capitol Hill." },
@@ -663,6 +714,7 @@ const COLLEGES_DATA = [
     color: "#A70E16", accent: "#2B2B2B", size: "~1,500", accept: "~40%",
     carFree: true, transit: "TriMet buses + Orange Line",
     vibe: "Intensely academic, famously nonconformist liberal arts college.",
+    focus: "theory", focusNote: "Computer science leans toward theory, or the department is small; few hands-on security offerings.",
     tour: "guide", fit: "activist",
     fitNote: "Brainy, odd and very queer. Thesis required for everyone.",
     town: { name: "Portland (Eastmoreland)", size: "City, ~630,000", vibe: "A leafy corner of a quirky, bookish city." },
@@ -678,6 +730,7 @@ const COLLEGES_DATA = [
     color: "#003C6C", accent: "#FDC700", size: "~17,000", accept: "~60%",
     carFree: true, transit: "Santa Cruz Metro + campus shuttles",
     vibe: "Redwood-forest campus with a laid-back, progressive culture.",
+    focus: "mixed", focusNote: "Strong CS with security courses on offer. Ask about hands-on labs and a CTF (hacking competition) team.",
     tour: "guide", fit: "activist",
     fitNote: "Laid-back, left and very queer.",
     town: { name: "Santa Cruz", size: "City, ~62,000", vibe: "Beach town with a boardwalk and a quirky downtown." },
@@ -750,6 +803,8 @@ let activeLegalFilter = "all";
 let activeCareFilter = "all";
 let activeListFilter = "all";
 let activeFitFilter = "all";
+let activeFocusFilter = "all";
+let hideWomens = false;
 let activeScopeFilter = "all";
 
 /* ==========================================================================
@@ -767,15 +822,23 @@ function shipTag(c) {
     : '<span class="mini-tag tag-ask">SHIP: ask</span>';
 }
 function byTour(list) {
-  return [...list].sort((a, b) => TOUR_ORDER.indexOf(a.tour) - TOUR_ORDER.indexOf(b.tour));
+  const F = ["hands-on", "mixed", "theory"];
+  return [...list].sort((a, b) =>
+    TOUR_ORDER.indexOf(a.tour) - TOUR_ORDER.indexOf(b.tour) || F.indexOf(a.focus) - F.indexOf(b.focus));
 }
 function groupedHTML(list, renderOne) {
   return TOUR_ORDER.map((t) => {
-    const items = list.filter((c) => c.tour === t);
+    const items = byTour(list).filter((c) => c.tour === t);
     if (!items.length) return "";
     return `<h2 class="group-heading">${TOUR_HEADINGS[t]} <span class="group-count">${items.length}</span></h2>
       <div class="group-grid">${items.map(renderOne).join("")}</div>`;
   }).join("");
+}
+function focusTag(c) {
+  return `<span class="mini-tag focus-tag focus-${c.focus}">${FOCUS_LABELS[c.focus] || ""}</span>`;
+}
+function womensTag(c) {
+  return c.womens ? '<span class="mini-tag womens-tag">Women\'s college</span>' : "";
 }
 function fitTag(c) {
   return `<span class="mini-tag fit-tag fit-${c.fit}">${FIT_LABELS[c.fit] || ""}</span>`;
@@ -896,6 +959,12 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll("[data-scope-filter]").forEach((b) => b.classList.toggle("active", b === sf));
     renderOpenDoors();
   }
+  const fo = e.target.closest("[data-focus-filter]");
+  if (fo) {
+    activeFocusFilter = fo.dataset.focusFilter;
+    document.querySelectorAll("[data-focus-filter]").forEach((b) => b.classList.toggle("active", b === fo));
+    renderOpenDoors();
+  }
   const ff = e.target.closest("[data-fit-filter]");
   if (ff) {
     activeFitFilter = ff.dataset.fitFilter;
@@ -979,6 +1048,8 @@ function renderOpenDoors() {
     if (appState.openDoorsState !== "ALL" && c.state !== appState.openDoorsState) return false;
     if (carFreeOnly && !c.carFree) return false;
     if (activeFitFilter !== "all" && c.fit !== activeFitFilter) return false;
+    if (activeFocusFilter !== "all" && c.focus !== activeFocusFilter) return false;
+    if (hideWomens && c.womens) return false;
     if (activeScopeFilter === "tour" && c.tour === "guide") return false;
     return true;
   });
@@ -996,7 +1067,7 @@ function renderOpenDoors() {
         <div class="college-card-body">
           <h3>${c.name}</h3>
           <div class="college-meta">${c.city} &middot; ${c.size}</div>
-          <div class="care-tags">${fitTag(c)}${c.tour !== "tour" ? `<span class="mini-tag tour-tag">${TOUR_LABELS[c.tour]}</span>` : ""}</div>
+          <div class="care-tags">${focusTag(c)}${fitTag(c)}${womensTag(c)}${c.tour !== "tour" ? `<span class="mini-tag tour-tag">${TOUR_LABELS[c.tour]}</span>` : ""}</div>
           <p class="small muted">${c.vibe}</p>
         </div>
       </button>
@@ -1031,8 +1102,14 @@ function openCollegeDrawer(schoolId) {
     </div>
 
     <div class="drawer-section">
+      <h4>Learning style</h4>
+      <div class="care-tags">${focusTag(c)}</div>
+      <p class="small">${c.focusNote}</p>
+    </div>
+
+    <div class="drawer-section">
       <h4>Social fit</h4>
-      <div class="care-tags">${fitTag(c)}<span class="mini-tag tour-tag">${TOUR_LABELS[c.tour]}</span></div>
+      <div class="care-tags">${fitTag(c)}${womensTag(c)}<span class="mini-tag tour-tag">${TOUR_LABELS[c.tour]}</span></div>
       <p class="small">${c.fitNote}</p>
     </div>
 
@@ -1101,6 +1178,7 @@ document.addEventListener("click", (e) => {
 
 document.addEventListener("change", (e) => {
   if (e.target.id === "carfree-only-toggle") renderOpenDoors();
+  if (e.target.id === "hide-womens-toggle") { hideWomens = e.target.checked; renderOpenDoors(); }
   if (e.target.dataset.tourSchool) {
     const id = e.target.dataset.tourSchool;
     appState.tours[id] = appState.tours[id] || { planned: false, date: "" };
